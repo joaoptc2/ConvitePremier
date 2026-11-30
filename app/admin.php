@@ -36,18 +36,18 @@ function admin_header(string $title, string $active = ''): void
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
-<title><?= e($title) ?> · Convite Premier</title>
+<title><?= e($title) ?> · Convites</title>
 <link rel="icon" type="image/png" href="<?= e(asset('assets/img/icon.png')) ?>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="<?= e(asset('assets/css/admin.css')) ?>">
 </head>
 <body>
 <?php if (is_logged_in()): ?>
 <header class="topbar">
   <a class="brand" href="index.php">
-    <img src="<?= e(asset('assets/img/logo.png')) ?>" alt="Hospital Premier" width="120" height="37">
+    <?= brand_lockup('admin-lockup') ?>
     <span>Convites</span>
   </a>
   <nav class="nav">

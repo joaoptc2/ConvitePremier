@@ -179,6 +179,19 @@ function photo_store_upload(string $tmpPath, string $originalName): array
     return db_row('SELECT * FROM photos WHERE id = ?', [(int)db()->lastInsertId()]);
 }
 
+/** Links de avaliação configurados: [['n' => 1, 'label' => ..., 'url' => ...], ...] */
+function review_links(): array
+{
+    $out = [];
+    foreach ([1 => '', 2 => '_2'] as $n => $suffix) {
+        $url = trim((string)setting('review_url' . $suffix));
+        if ($url !== '' && preg_match('#^https://#i', $url)) {
+            $out[] = ['n' => $n, 'label' => trim((string)setting('review_label' . $suffix)) ?: 'Avaliar no Google', 'url' => $url];
+        }
+    }
+    return $out;
+}
+
 function photo_delete(array $photo): void
 {
     @unlink(photos_dir() . '/' . $photo['file']);
@@ -190,7 +203,7 @@ function photo_delete(array $photo): void
 /** Nome amigável para download: "foto-007.jpg". */
 function photo_download_name(array $photo, int $index): string
 {
-    return sprintf('premier-10-anos-%03d.%s', $index, pathinfo($photo['file'], PATHINFO_EXTENSION));
+    return sprintf('fotos-evento-%03d.%s', $index, pathinfo($photo['file'], PATHINFO_EXTENSION));
 }
 
 function photos_message_text(string $key, array $guest): string
@@ -201,4 +214,22 @@ function photos_message_text(string $key, array $guest): string
         '{primeiro_nome}' => first_name($guest['name']),
         '{voce}' => $t === 'p' ? 'vocês' : 'você',
     ]);
+}
+
+/** Remove todas as fotos (banco e arquivos, inclusive arquivos órfãos). */
+function photos_delete_all(): int
+{
+    $n = 0;
+    foreach (photos_all() as $photo) {
+        photo_delete($photo);
+        $n++;
+    }
+    foreach (['', 'web', 'thumb'] as $sub) {
+        foreach (glob(photos_dir($sub) . '/*') ?: [] as $file) {
+            if (is_file($file)) {
+                @unlink($file);
+            }
+        }
+    }
+    return $n;
 }

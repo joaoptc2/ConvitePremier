@@ -5,46 +5,25 @@
 $eventName = (string)setting('event_name');
 $ogTitle = $guest ? 'Convite para ' . first_name($guest['name']) . ' · ' . $eventName : $eventName;
 $ogDesc = $guest
-    ? setting('tagline') . ' — ' . event_date_long() . ', ' . event_time_range() . '.'
+    ? (event_has_date() ? ucfirst(event_date_long()) . (setting('time_start') ? ', ' . event_time_range() : '') . '.' : 'Seu convite está aqui. Confirme sua presença.')
     : 'Convite pessoal. Acesse pelo link exclusivo que você recebeu.';
 $hasAnswered = $guest && $guest['status'] !== 'pending';
 $showForm = $guest && rsvp_open() && (!$hasAnswered || $editing);
 $maxComp = $guest ? (int)$guest['max_companions'] : 0;
 $plural = ($guest['treatment'] ?? 'm') === 'p';
 $deadline = rsvp_deadline_text();
-?><!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#1b375c">
-<title><?= e($ogTitle) ?></title>
-<meta name="description" content="<?= e($ogDesc) ?>">
-<meta property="og:type" content="website">
-<meta property="og:title" content="<?= e($ogTitle) ?>">
-<meta property="og:description" content="<?= e($ogDesc) ?>">
-<meta property="og:image" content="<?= e(base_url('assets/img/og.png')) ?>">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<link rel="icon" type="image/png" href="<?= e(asset('assets/img/icon.png')) ?>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="<?= e(asset('assets/css/convite.css')) ?>">
-</head>
-<body>
+$pageTitle = $ogTitle;
+$pageDesc = $ogDesc;
+require __DIR__ . '/_head.php';
+?>
 <main class="stage">
   <article class="card">
     <div class="card-inner">
-      <header class="brand">
-        <img class="logo" src="<?= e(asset('assets/img/logo.png')) ?>" alt="Hospital Premier · 10 anos" width="250" height="77">
-        <p class="tagline"><span><?= e(setting('tagline')) ?></span></p>
-      </header>
+      <?php require __DIR__ . '/_brand.php'; ?>
 
       <?php if (!$guest): ?>
       <section class="restricted">
-        <div class="ornament" aria-hidden="true"><span></span></div>
+        <?= brand_divider() ?>
         <span class="seal" aria-hidden="true">
           <svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
         </span>
@@ -66,17 +45,20 @@ $deadline = rsvp_deadline_text();
         <em class="h2"><?= e($headline2) ?></em>
       </h1>
 
-      <div class="ornament" aria-hidden="true"><span></span></div>
+      <?= brand_divider() ?>
 
       <dl class="details">
         <div class="detail">
           <dt>Data</dt>
           <dd class="big"><?= e(event_date_full()) ?></dd>
         </div>
+        <?php if (setting('time_start')): ?>
         <div class="detail">
           <dt>Horário</dt>
-          <dd class="big">Das <?= e(event_time_range()) ?></dd>
+          <dd class="big"><?= setting('time_end') ? 'Das ' : 'A partir das ' ?><?= e(event_time_range()) ?></dd>
         </div>
+        <?php endif; ?>
+        <?php if (setting('address') || setting('venue_name')): ?>
         <div class="detail">
           <dt>Local</dt>
           <dd>
@@ -90,6 +72,7 @@ $deadline = rsvp_deadline_text();
             <?php endif; ?>
           </dd>
         </div>
+        <?php endif; ?>
         <?php if (setting('dress_code')): ?>
           <div class="detail">
             <dt>Traje</dt>
@@ -156,12 +139,14 @@ $deadline = rsvp_deadline_text();
             <p class="question">Presença confirmada</p>
             <p class="note">
               Obrigado, <?= e(first_name($guest['response_name'] ?: $guest['name'])) ?>!
-              Esperamos <?= $plural ? 'vocês' : 'você' ?> no dia <?= e(event_date_long()) ?>.
+              Esperamos <?= $plural ? 'vocês' : 'você' ?><?= event_has_date() ? ' no dia ' . e(event_date_long()) : ' no evento' ?>.
               <?php if ((int)$guest['companions'] > 0): ?>
                 <br><span class="small">Confirmado com <?= (int)$guest['companions'] ?> acompanhante<?= (int)$guest['companions'] > 1 ? 's' : '' ?>.</span>
               <?php endif; ?>
             </p>
-            <a class="btn btn-outline" href="<?= e(google_calendar_link()) ?>" target="_blank" rel="noopener">Salvar na agenda</a>
+            <?php if (google_calendar_link()): ?>
+              <a class="btn btn-outline" href="<?= e(google_calendar_link()) ?>" target="_blank" rel="noopener">Salvar na agenda</a>
+            <?php endif; ?>
             <?php if ($allowChange && rsvp_open()): ?>
               <a class="change" href="<?= e(self_link($guest['token'], 'editar=1')) ?>#resposta">Alterar resposta</a>
             <?php endif; ?>

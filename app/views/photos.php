@@ -4,46 +4,27 @@
 $eventName = (string)setting('event_name');
 $plural = ($guest['treatment'] ?? 'm') === 'p';
 $photoCount = photos_count();
-$reviewUrl = trim((string)setting('review_url'));
+$reviews = review_links();
+$hasReview = $reviews !== [];
 $seconds = max(0, (int)setting('photos_seconds'));
 $alreadyUnlocked = !empty($guest['photos_unlocked_at']);
 $wait = $alreadyUnlocked ? 0 : $seconds;
 $tokenParam = rawurlencode($guest['token']);
 $api = base_path() . '/fotos.php?c=' . $tokenParam;
-$reviewHref = $api . '&acao=avaliar';
 $ogTitle = 'Fotos para ' . first_name($guest['name']) . ' · ' . $eventName;
-?><!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#1b375c">
-<title><?= e($ogTitle) ?></title>
-<meta name="description" content="As fotos do evento estão disponíveis.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="<?= e($ogTitle) ?>">
-<meta property="og:description" content="As fotos do evento estão disponíveis.">
-<meta property="og:image" content="<?= e(base_url('assets/img/og.png')) ?>">
-<link rel="icon" type="image/png" href="<?= e(asset('assets/img/icon.png')) ?>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="<?= e(asset('assets/css/convite.css')) ?>">
-</head>
-<body>
+$pageTitle = $ogTitle;
+$pageDesc = 'As fotos do evento estão disponíveis.';
+require __DIR__ . '/_head.php';
+?>
 <main class="stage stage-col">
   <article class="card">
     <div class="card-inner">
-      <header class="brand">
-        <img class="logo" src="<?= e(asset('assets/img/logo.png')) ?>" alt="Hospital Premier · 10 anos" width="250" height="77">
-        <p class="tagline"><span><?= e(setting('tagline')) ?></span></p>
-      </header>
+      <?php require __DIR__ . '/_brand.php'; ?>
 
       <p class="greeting"><span>Olá,</span> <?= e($plural ? $guest['name'] : first_name($guest['name'])) ?></p>
       <h1 class="photos-title"><?= e(setting('photos_title')) ?></h1>
 
-      <div class="ornament" aria-hidden="true"><span></span></div>
+      <?= brand_divider() ?>
 
       <?php if ($photoCount === 0): ?>
         <section class="rsvp">
@@ -57,21 +38,23 @@ $ogTitle = 'Fotos para ' . first_name($guest['name']) . ' · ' . $eventName;
             <p class="note gate-message"><?= nl2br(e(photos_message_text('photos_message', $guest))) ?></p>
           <?php endif; ?>
 
-          <ol class="steps<?= $reviewUrl === '' ? ' no-review' : '' ?>">
-            <?php if ($reviewUrl !== ''): ?>
+          <ol class="steps">
+            <?php if ($hasReview): ?>
               <li class="step">
                 <span class="step-num">1</span>
                 <div class="step-body">
-                  <strong>Avalie o Hospital Premier</strong>
-                  <a class="btn btn-review" href="<?= e($reviewHref) ?>" target="_blank" rel="noopener" data-review>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8L12 2.8Z"/></svg>
-                    Avaliar no Google
-                  </a>
+                  <strong><?= count($reviews) > 1 ? 'Avalie as clínicas no Google' : 'Avalie no Google' ?></strong>
+                  <?php foreach ($reviews as $r): ?>
+                    <a class="btn btn-review" href="<?= e($api . '&acao=avaliar&r=' . $r['n']) ?>" target="_blank" rel="noopener" data-review>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8L12 2.8Z"/></svg>
+                      <span><?= count($reviews) > 1 ? e($r['label']) : 'Avaliar no Google' ?></span>
+                    </a>
+                  <?php endforeach; ?>
                 </div>
               </li>
             <?php endif; ?>
             <li class="step">
-              <span class="step-num"><?= $reviewUrl !== '' ? '2' : '1' ?></span>
+              <span class="step-num"><?= $hasReview ? '2' : '1' ?></span>
               <div class="step-body">
                 <strong data-gate-label><?= $wait > 0 ? 'Suas fotos serão liberadas em' : 'Suas fotos estão liberadas' ?></strong>
                 <div class="countdown" data-countdown<?= $wait > 0 ? '' : ' hidden' ?>>
@@ -97,8 +80,10 @@ $ogTitle = 'Fotos para ' . first_name($guest['name']) . ' · ' . $eventName;
       <div class="gallery-head">
         <h2 class="question">Fotos do evento</h2>
         <p class="note small"><span data-gallery-count></span> fotos. Toque em uma foto para ampliar e baixar.</p>
-        <?php if ($reviewUrl !== '' && empty($guest['review_clicked_at'])): ?>
-          <p class="note small">Ainda não avaliou? <a class="change" href="<?= e($reviewHref) ?>" target="_blank" rel="noopener" data-review>Avaliar no Google</a></p>
+        <?php if ($hasReview && empty($guest['review_clicked_at'])): ?>
+          <p class="note small">Ainda não avaliou?
+            <?php foreach ($reviews as $i => $r): ?><?= $i ? ' · ' : ' ' ?><a class="change" href="<?= e($api . '&acao=avaliar&r=' . $r['n']) ?>" target="_blank" rel="noopener" data-review><?= e(count($reviews) > 1 ? $r['label'] : 'Avaliar no Google') ?></a><?php endforeach; ?>
+          </p>
         <?php endif; ?>
       </div>
       <div class="gallery" data-gallery></div>

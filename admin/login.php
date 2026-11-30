@@ -32,7 +32,7 @@ if (is_post()) {
 admin_header('Entrar');
 ?>
 <div class="login">
-  <img class="login-logo" src="<?= e(asset('assets/img/logo.png')) ?>" alt="Hospital Premier · 10 anos" width="220" height="68">
+  <?= brand_lockup() ?>
   <h1>Gestão de convites</h1>
   <?php if ($error): ?><div class="flash flash-error"><?= e($error) ?></div><?php endif; ?>
   <form method="post" class="form">

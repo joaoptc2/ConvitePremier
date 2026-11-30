@@ -30,12 +30,19 @@ if (is_post()) {
     }
 
     if ($op === 'settings') {
-        $review = trim((string)($_POST['review_url'] ?? ''));
-        if ($review !== '' && !preg_match('#^https://#i', $review)) {
-            flash('O link de avaliação deve começar com https://', 'error');
-            redirect('photos.php');
+        foreach (['review_url', 'review_url_2'] as $k) {
+            $review = trim((string)($_POST[$k] ?? ''));
+            if ($review !== '' && !preg_match('#^https://#i', $review)) {
+                flash('Os links de avaliação devem começar com https://', 'error');
+                redirect('photos.php');
+            }
         }
-        setting_set('review_url', $review);
+        foreach (['review_url', 'review_url_2'] as $k) {
+            setting_set($k, trim((string)($_POST[$k] ?? '')));
+        }
+        foreach (['review_label', 'review_label_2'] as $k) {
+            setting_set($k, clean_text($_POST[$k] ?? '', 60));
+        }
         setting_set('photos_seconds', (string)max(0, min(120, (int)($_POST['photos_seconds'] ?? 20))));
         foreach (['photos_title', 'photos_message', 'whatsapp_photos_message'] as $k) {
             setting_set($k, trim(str_replace("\r", '', (string)($_POST[$k] ?? ''))));
@@ -146,10 +153,24 @@ admin_header('Fotos', 'photos');
         <input type="checkbox" name="photos_enabled" value="1"<?= $enabled ? ' checked' : '' ?>>
         <span><strong>Ativar página de fotos</strong><br><small>O link de cada convidado passa a abrir as fotos no lugar do convite.</small></span>
       </label>
-      <label>Link de avaliação no Google
-        <input type="url" name="review_url" value="<?= e($v('review_url')) ?>" placeholder="https://g.page/r/.../review">
-        <small>No Perfil da Empresa do hospital, use “Pedir avaliações” e copie o link.</small>
-      </label>
+      <fieldset>
+        <legend>Avaliações no Google</legend>
+        <p class="small muted" style="margin:0 0 10px">No Perfil da Empresa de cada clínica no Google, use “Pedir avaliações” e copie o link. Preencha um ou os dois; cada link vira um botão.</p>
+        <div class="form">
+          <label>Nome no botão 1
+            <input type="text" name="review_label" maxlength="60" value="<?= e($v('review_label')) ?>">
+          </label>
+          <label>Link de avaliação 1
+            <input type="url" name="review_url" value="<?= e($v('review_url')) ?>" placeholder="https://g.page/r/.../review">
+          </label>
+          <label>Nome no botão 2
+            <input type="text" name="review_label_2" maxlength="60" value="<?= e($v('review_label_2')) ?>">
+          </label>
+          <label>Link de avaliação 2
+            <input type="url" name="review_url_2" value="<?= e($v('review_url_2')) ?>" placeholder="https://g.page/r/.../review">
+          </label>
+        </div>
+      </fieldset>
       <label>Contagem antes de liberar (segundos)
         <input type="number" name="photos_seconds" min="0" max="120" value="<?= e($v('photos_seconds')) ?>">
       </label>

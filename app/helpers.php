@@ -308,3 +308,32 @@ function asset(string $path): string
     $v = is_file($file) ? '?v=' . filemtime($file) : '';
     return base_path() . '/' . ltrim($path, '/') . $v;
 }
+
+/**
+ * Apaga os dados para começar um novo evento.
+ * Mantém sempre o usuário e a senha do painel.
+ * Retorna quantos convidados e fotos foram removidos.
+ */
+function app_reset(bool $resetSettings): array
+{
+    $guests = (int)db_value('SELECT COUNT(*) FROM guests');
+    $photos = photos_delete_all();
+    $pdo = db();
+    $pdo->beginTransaction();
+    try {
+        $pdo->exec('DELETE FROM activity');
+        $pdo->exec('DELETE FROM guests');
+        $pdo->exec('DELETE FROM login_attempts');
+        if ($resetSettings) {
+            $pdo->exec("DELETE FROM settings WHERE skey NOT IN ('admin_user', 'admin_pass_hash')");
+        }
+        $pdo->commit();
+    } catch (Throwable $e) {
+        $pdo->rollBack();
+        throw $e;
+    }
+    if (!$resetSettings) {
+        setting_set('photos_enabled', '0'); // novo evento começa pelo convite
+    }
+    return ['guests' => $guests, 'photos' => $photos];
+}

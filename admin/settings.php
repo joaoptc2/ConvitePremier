@@ -33,6 +33,26 @@ if (is_post()) {
         redirect('settings.php');
     }
 
+    if ($op === 'reset') {
+        if (!password_verify((string)($_POST['current'] ?? ''), (string)setting('admin_pass_hash', ''))) {
+            flash('Senha incorreta. Nada foi apagado.', 'error');
+            redirect('settings.php#novo-evento');
+        }
+        if (mb_strtoupper(trim((string)($_POST['confirm_word'] ?? ''))) !== 'APAGAR') {
+            flash('Digite APAGAR para confirmar. Nada foi apagado.', 'error');
+            redirect('settings.php#novo-evento');
+        }
+        try {
+            $done = app_reset(!empty($_POST['reset_settings']));
+        } catch (Throwable $e) {
+            flash('Erro ao apagar os dados: ' . $e->getMessage(), 'error');
+            redirect('settings.php#novo-evento');
+        }
+        flash("Tudo pronto para um novo evento: {$done['guests']} convidado(s) e {$done['photos']} foto(s) apagados."
+            . (!empty($_POST['reset_settings']) ? ' As configurações voltaram ao padrão.' : ''));
+        redirect('index.php');
+    }
+
     if ($op === 'password') {
         $current = (string)($_POST['current'] ?? '');
         $new = (string)($_POST['new'] ?? '');
@@ -76,14 +96,14 @@ admin_header('Configurações', 'settings');
         <input type="text" name="tagline" value="<?= e($v('tagline')) ?>" maxlength="120">
       </label>
       <label>Data do evento
-        <input type="date" name="event_date" value="<?= e($v('event_date')) ?>" required>
+        <input type="date" name="event_date" value="<?= e($v('event_date')) ?>">
       </label>
       <label>Confirmar até (opcional)
         <input type="date" name="rsvp_deadline" value="<?= e($v('rsvp_deadline')) ?>">
         <small>Depois desta data o convite não aceita novas respostas.</small>
       </label>
       <label>Início
-        <input type="time" name="time_start" value="<?= e($v('time_start')) ?>" required>
+        <input type="time" name="time_start" value="<?= e($v('time_start')) ?>">
       </label>
       <label>Término
         <input type="time" name="time_end" value="<?= e($v('time_end')) ?>">
@@ -134,6 +154,20 @@ admin_header('Configurações', 'settings');
       <label>Confirmar nova senha<input type="password" name="confirm" autocomplete="new-password"></label>
       <button class="btn btn-block" type="submit">Atualizar acesso</button>
     </form>
+
+    <section class="danger-zone" id="novo-evento">
+      <h2>Novo evento</h2>
+      <p class="small">Apaga <strong>todos</strong> os convidados, respostas, recados, atividades e fotos para começar do zero. Seu usuário e senha do painel continuam valendo.</p>
+      <p class="small"><a class="link" href="export.php">Baixe a planilha de convidados antes</a>, se quiser guardar um histórico.</p>
+      <form method="post" class="form" onsubmit="return confirm('Apagar TODOS os dados? Esta ação não pode ser desfeita.');">
+        <?= csrf_field() ?>
+        <input type="hidden" name="op" value="reset">
+        <label class="check"><input type="checkbox" name="reset_settings" value="1" checked> <span>Restaurar também os dados do evento e os textos para o padrão</span></label>
+        <label>Digite APAGAR para confirmar<input type="text" name="confirm_word" required autocomplete="off" pattern="[Aa][Pp][Aa][Gg][Aa][Rr]"></label>
+        <label>Sua senha<input type="password" name="current" required autocomplete="current-password"></label>
+        <button class="btn btn-danger btn-block" type="submit">Apagar tudo e recomeçar</button>
+      </form>
+    </section>
   </aside>
 </div>
 <?php admin_footer();

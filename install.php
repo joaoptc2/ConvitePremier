@@ -139,14 +139,14 @@ if (!$done && !$broken && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Instalação · Convite Premier</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Instalação · Convites</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/admin.css">
 </head>
 <body>
 <main class="wrap">
   <div class="login" style="max-width:560px">
-    <img class="login-logo" src="assets/img/logo.png" alt="Hospital Premier · 10 anos" width="220" height="68">
+    <div class="lockup"><img src="assets/img/logo-plasticas.png" alt="Clínica Plásticas+"><span class="lockup-sep"></span><img src="assets/img/logo-dome.png" alt="Dome Núcleo Avançado"></div>
     <h1>Instalação</h1>
 
     <?php if ($done): ?>

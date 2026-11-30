@@ -98,6 +98,9 @@ $pct = $stats['total'] > 0 ? round($answered / $stats['total'] * 100) : 0;
 
 admin_header('Convidados', 'index');
 ?>
+<?php if (!event_has_date() || (!setting('address') && !setting('venue_name'))): ?>
+  <div class="flash flash-error">Faltam dados do evento: <?= !event_has_date() ? 'data' : '' ?><?= !event_has_date() && !setting('address') && !setting('venue_name') ? ' e ' : '' ?><?= !setting('address') && !setting('venue_name') ? 'local' : '' ?>. O convite mostra “a confirmar” até você preencher em <a class="link" href="settings.php">Configurações</a>.</div>
+<?php endif; ?>
 <?php if ($photosMode): ?>
   <div class="flash">Modo fotos ativo: os links abrem a página de fotos e o botão WhatsApp envia a mensagem das fotos. A coluna Envio mostra o envio dessa mensagem. <a class="link" href="photos.php">Gerenciar fotos</a></div>
 <?php endif; ?>

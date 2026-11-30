@@ -35,11 +35,15 @@ if (!$guest || !photos_enabled()) {
 }
 
 if ($action === 'avaliar') {
-    $url = trim((string)setting('review_url'));
-    if (!$isAdminPreview) {
-        if (empty($guest['review_clicked_at'])) {
-            log_activity((int)$guest['id'], 'review');
+    $which = (int)($_GET['r'] ?? 1);
+    $url = '';
+    foreach (review_links() as $r) {
+        if ($r['n'] === $which || $url === '') {
+            $url = $r['url'];
         }
+    }
+    if (!$isAdminPreview) {
+        log_activity((int)$guest['id'], 'review', $which === 2 ? (string)setting('review_label_2') : (string)setting('review_label'));
         db_query('UPDATE guests SET review_clicked_at = COALESCE(review_clicked_at, ?) WHERE id = ?', [now(), $guest['id']]);
     }
     redirect(preg_match('#^https://#i', $url) ? $url : base_path() . '/');
