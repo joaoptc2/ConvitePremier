@@ -7,7 +7,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="<?= current_theme() === 'elegante' ? '#161415' : '#f3f5f8' ?>">
+<meta name="theme-color" content="<?= e(themes()[current_theme()]['color'] ?? '#f3f5f8') ?>">
 <title><?= e($pageTitle) ?></title>
 <meta name="description" content="<?= e($pageDesc) ?>">
 <meta property="og:type" content="website">

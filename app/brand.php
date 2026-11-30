@@ -52,8 +52,11 @@ function brand_divider(): string
 function themes(): array
 {
     return [
-        'moderno' => ['label' => 'Moderno', 'desc' => 'Claro e leve, com o magenta da Plásticas+ em destaque.'],
-        'elegante' => ['label' => 'Elegante', 'desc' => 'Fundo escuro, cartão marfim, molduras finas e tipografia clássica.'],
+        'moderno' => ['label' => 'Moderno', 'desc' => 'Claro e leve, com o magenta da Plásticas+ em destaque.', 'color' => '#f3f5f8'],
+        'elegante' => ['label' => 'Elegante', 'desc' => 'Fundo escuro, cartão marfim, molduras finas e tipografia clássica.', 'color' => '#161415'],
+        'editorial' => ['label' => 'Editorial', 'desc' => 'Cartão largo dividido em duas colunas, título grande à esquerda, como uma revista.', 'color' => '#f3f5f8'],
+        'arco' => ['label' => 'Arco', 'desc' => 'Cartão em forma de cúpula, tons azul-acinzentados do Dome e logos empilhados.', 'color' => '#e3e9f1'],
+        'vibrante' => ['label' => 'Vibrante', 'desc' => 'Fundo magenta da Plásticas+, faixa preta com título em letras fortes.', 'color' => '#f11f78'],
     ];
 }
 

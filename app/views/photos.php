@@ -19,12 +19,16 @@ require __DIR__ . '/_head.php';
 <main class="stage stage-col">
   <article class="card">
     <div class="card-inner">
+      <div class="intro">
       <?php require __DIR__ . '/_brand.php'; ?>
 
       <p class="greeting"><span>Olá,</span> <?= e($plural ? $guest['name'] : first_name($guest['name'])) ?></p>
       <h1 class="photos-title"><?= e(setting('photos_title')) ?></h1>
 
       <?= brand_divider() ?>
+      </div>
+
+      <div class="content">
 
       <?php if ($photoCount === 0): ?>
         <section class="rsvp">
@@ -71,6 +75,7 @@ require __DIR__ . '/_head.php';
           </ol>
         </section>
       <?php endif; ?>
+      </div>
     </div>
   </article>
 

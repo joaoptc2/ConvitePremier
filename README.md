@@ -44,10 +44,13 @@ Enquanto o modo fotos está ativo, o botão WhatsApp da lista envia a mensagem d
 
 ## Layout do convite
 
-Em **Configurações → Layout do convite** há dois layouts, que valem para o convite e para a página de fotos:
+Em **Configurações → Layout do convite** há cinco layouts, que valem para o convite, o aviso de link inválido e a página de fotos:
 
 - **Moderno:** fundo claro, cartão branco arredondado, o magenta da Plásticas+ em destaque.
 - **Elegante:** fundo grafite, cartão marfim com moldura dupla fina, título clássico em itálico e o magenta só nos detalhes.
+- **Editorial:** no computador, cartão largo em duas colunas, com o título grande à esquerda e os detalhes e o formulário à direita. No celular as colunas ficam empilhadas.
+- **Arco:** cartão com o topo em forma de cúpula, tons azul-acinzentados do Dome, logos empilhados e detalhes em caixinhas.
+- **Vibrante:** fundo magenta com "+" da Plásticas+, faixa preta com o título em letras fortes e botões magenta.
 
 “Ver prévia” abre o convite no layout escolhido sem mudar nada para os convidados. A prévia só funciona para quem está logado no painel. Escolha um layout e clique em “Aplicar layout”.
 

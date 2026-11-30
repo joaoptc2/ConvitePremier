@@ -19,8 +19,22 @@ require __DIR__ . '/_head.php';
 <main class="stage">
   <article class="card">
     <div class="card-inner">
+      <div class="intro">
       <?php require __DIR__ . '/_brand.php'; ?>
+      <?php if ($guest): ?>
 
+      <p class="greeting"><span>Olá,</span> <?= e($plural ? $guest['name'] : first_name($guest['name'])) ?></p>
+
+      <h1 class="headline">
+        <span class="h1"><?= e($headline1) ?></span>
+        <em class="h2"><?= e($headline2) ?></em>
+      </h1>
+
+      <?= brand_divider() ?>
+      <?php endif; ?>
+      </div>
+
+      <div class="content">
       <?php if (!$guest): ?>
       <section class="restricted">
         <?= brand_divider() ?>
@@ -37,15 +51,6 @@ require __DIR__ . '/_head.php';
         <p class="note small">Não recebeu o link? Fale com a organização do evento.</p>
       </section>
       <?php else: ?>
-
-      <p class="greeting"><span>Olá,</span> <?= e($plural ? $guest['name'] : first_name($guest['name'])) ?></p>
-
-      <h1 class="headline">
-        <span class="h1"><?= e($headline1) ?></span>
-        <em class="h2"><?= e($headline2) ?></em>
-      </h1>
-
-      <?= brand_divider() ?>
 
       <dl class="details">
         <div class="detail">
@@ -170,6 +175,7 @@ require __DIR__ . '/_head.php';
         <?php endif; ?>
       </section>
       <?php endif; ?>
+      </div>
     </div>
   </article>
 </main>
