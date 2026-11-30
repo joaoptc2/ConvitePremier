@@ -7,7 +7,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f3f5f8">
+<meta name="theme-color" content="<?= current_theme() === 'elegante' ? '#161415' : '#f3f5f8' ?>">
 <title><?= e($pageTitle) ?></title>
 <meta name="description" content="<?= e($pageDesc) ?>">
 <meta property="og:type" content="website">
@@ -22,6 +22,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="<?= e(asset('assets/css/convite.css')) ?>">
 </head>
-<body>
+<body class="theme-<?= e(current_theme()) ?>">
 <?= brand_motif('bg-motif bg-motif-a') ?>
 <?= brand_motif('bg-motif bg-motif-b') ?>

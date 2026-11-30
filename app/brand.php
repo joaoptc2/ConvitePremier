@@ -47,3 +47,33 @@ function brand_divider(): string
 {
     return '<div class="ornament" aria-hidden="true"><span class="plus"></span></div>';
 }
+
+/** Layouts disponíveis para o convite e a página de fotos. */
+function themes(): array
+{
+    return [
+        'moderno' => ['label' => 'Moderno', 'desc' => 'Claro e leve, com o magenta da Plásticas+ em destaque.'],
+        'elegante' => ['label' => 'Elegante', 'desc' => 'Fundo escuro, cartão marfim, molduras finas e tipografia clássica.'],
+    ];
+}
+
+/**
+ * Layout em uso. O administrador logado pode pré-visualizar outro com ?tema=nome
+ * sem alterar o que os convidados veem.
+ */
+function current_theme(): string
+{
+    static $theme = null;
+    if ($theme !== null) {
+        return $theme;
+    }
+    $theme = (string)setting('theme');
+    $preview = (string)($_GET['tema'] ?? '');
+    if ($preview !== '' && isset(themes()[$preview]) && isset($_COOKIE['convite_sess'])) {
+        session_boot();
+        if (!empty($_SESSION['admin'])) {
+            $theme = $preview;
+        }
+    }
+    return isset(themes()[$theme]) ? $theme : 'moderno';
+}

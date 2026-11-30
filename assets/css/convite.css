@@ -613,3 +613,182 @@ select.field {
   .bg-motif-a { width: 280px; left: -70px; }
   .bg-motif-b { width: 300px; }
 }
+
+/* =================================================================== */
+/* Tema "Elegante": fundo grafite, cartão marfim, molduras finas,       */
+/* tipografia clássica e o magenta só no "+".                          */
+/* =================================================================== */
+html:has(.theme-elegante) {
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(159, 177, 201, .16), transparent 70%),
+    linear-gradient(180deg, #1d1b1c 0%, #141213 100%) #141213;
+}
+
+.theme-elegante {
+  background: linear-gradient(180deg, #1d1b1c 0%, #141213 100%) #141213; /* para navegadores sem :has() */
+  --paper: #fbf9f5;
+  --field: transparent;
+  --line: #d9dee6;
+  --ink-soft: #5d5856;
+}
+
+.theme-elegante .bg-motif { color: var(--dome); opacity: .16; }
+
+.theme-elegante .card {
+  max-width: 470px;
+  padding: 14px;
+  border-radius: 4px;
+  background: var(--paper);
+  box-shadow: 0 50px 90px -40px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .04);
+}
+
+.theme-elegante .card-inner {
+  border: 1px solid rgba(159, 177, 201, .75);
+  border-radius: 2px;
+  padding: 50px 34px 40px;
+  outline: 1px solid rgba(159, 177, 201, .35);
+  outline-offset: -7px;
+}
+
+/* "+" nos cantos da moldura */
+.theme-elegante .card-inner::before,
+.theme-elegante .card-inner::after {
+  content: "";
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  background:
+    linear-gradient(var(--pink), var(--pink)) center / 11px 1.5px no-repeat,
+    linear-gradient(var(--pink), var(--pink)) center / 1.5px 11px no-repeat;
+}
+.theme-elegante .card-inner::before { top: 16px; left: 16px; }
+.theme-elegante .card-inner::after { right: 16px; bottom: 16px; }
+
+.theme-elegante .lockup-sep { background: rgba(159, 177, 201, .6); }
+
+.theme-elegante .tagline {
+  margin-top: 26px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: .02em;
+  text-transform: none;
+  color: var(--dome-deep);
+}
+
+.theme-elegante .greeting {
+  margin-top: 34px;
+  font-size: 23px;
+  color: var(--dome-deep);
+}
+.theme-elegante .greeting span { color: var(--dome-deep); }
+
+.theme-elegante .headline { margin-top: 18px; }
+
+.theme-elegante .headline .h1 {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .42em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.theme-elegante .headline .h2 {
+  margin-top: 12px;
+  font-size: 60px;
+  font-weight: 400;
+  line-height: .95;
+  color: var(--ink);
+}
+
+.theme-elegante .ornament { margin: 30px auto 30px; gap: 12px; }
+.theme-elegante .ornament::before,
+.theme-elegante .ornament::after { width: 92px; background: linear-gradient(90deg, transparent, rgba(159, 177, 201, .9)); }
+.theme-elegante .plus { width: 11px; height: 11px; }
+.theme-elegante .plus::before { width: 11px; height: 1.5px; }
+.theme-elegante .plus::after { width: 1.5px; height: 11px; }
+
+/* Detalhes separados por fios curtos */
+.theme-elegante .detail + .detail { margin-top: 0; padding-top: 20px; }
+.theme-elegante .detail + .detail::before {
+  content: "";
+  display: block;
+  width: 26px;
+  height: 1px;
+  margin: 0 auto 20px;
+  background: rgba(159, 177, 201, .8);
+}
+
+.theme-elegante .details dt { font-size: 10px; letter-spacing: .38em; }
+.theme-elegante .details dd.big { font-size: 21px; }
+.theme-elegante .details .venue { font-weight: 400; font-style: italic; }
+
+.theme-elegante .details .map {
+  border-radius: 2px;
+  border-color: rgba(159, 177, 201, .8);
+  letter-spacing: .2em;
+  font-size: 11px;
+}
+.theme-elegante .details .map:hover { background: rgba(159, 177, 201, .12); }
+
+.theme-elegante .rule { width: 26px; margin: 34px auto 26px; background: rgba(159, 177, 201, .9); }
+
+.theme-elegante .question { font-size: 28px; }
+
+/* Campos com linha inferior, como um cartão preenchido à mão */
+.theme-elegante .field {
+  border: 0;
+  border-bottom: 1px solid rgba(35, 31, 32, .25);
+  border-radius: 0;
+  background-color: transparent;
+  font-weight: 600;
+}
+.theme-elegante .field:focus { border-bottom-color: var(--ink); box-shadow: 0 1px 0 0 var(--ink); background-color: transparent; }
+.theme-elegante .textarea { border: 1px solid rgba(35, 31, 32, .18); border-radius: 2px; }
+.theme-elegante .textarea:focus { border-color: var(--ink); box-shadow: none; }
+.theme-elegante .rsvp-form { gap: 14px; }
+
+.theme-elegante .btn {
+  height: 52px;
+  border-radius: 2px;
+  font-weight: 600;
+  letter-spacing: .32em;
+}
+
+.theme-elegante .btn-solid { background: var(--ink); border-color: var(--ink); box-shadow: none; }
+.theme-elegante .btn-solid:hover { background: #000; }
+.theme-elegante .btn-outline { border-color: rgba(35, 31, 32, .35); }
+
+.theme-elegante .seal {
+  border-color: var(--dome);
+  box-shadow: inset 0 0 0 4px var(--paper), inset 0 0 0 5px rgba(159, 177, 201, .45);
+}
+.theme-elegante .seal svg { stroke: var(--ink); }
+
+.theme-elegante .change { color: var(--ink); text-decoration-color: var(--pink); }
+
+/* Página de fotos */
+.theme-elegante .photos-title { color: var(--ink); font-size: 42px; }
+.theme-elegante .step { border-radius: 2px; border-color: rgba(159, 177, 201, .6); background: transparent; }
+.theme-elegante .step-num { border-color: rgba(159, 177, 201, .9); }
+.theme-elegante .btn-review { background: var(--ink); border-color: var(--ink); box-shadow: none; letter-spacing: .14em; }
+.theme-elegante .btn-review svg { fill: var(--pink); }
+.theme-elegante .step .btn-review { letter-spacing: .1em; }
+.theme-elegante .btn-review:hover { background: #000; border-color: #000; }
+.theme-elegante .countdown .bar { stroke: var(--dome-deep); }
+.theme-elegante .thumb { border-radius: 2px; }
+.theme-elegante .lb-download { border-radius: 2px; background: var(--ink); border: 1px solid rgba(255, 255, 255, .25); }
+
+@media (max-width: 420px) {
+  .theme-elegante .card { padding: 9px; }
+  .theme-elegante .card-inner { padding: 40px 20px 30px; outline-offset: -6px; }
+  .theme-elegante .headline .h1 { font-size: 11px; letter-spacing: .34em; }
+  .theme-elegante .headline .h2 { font-size: 52px; }
+  .theme-elegante .details dd.big { font-size: 18.5px; }
+  .theme-elegante .photos-title { font-size: 34px; }
+  .theme-elegante .btn { letter-spacing: .24em; }
+  .theme-elegante .ornament::before,
+  .theme-elegante .ornament::after { width: 70px; }
+}

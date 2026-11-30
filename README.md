@@ -42,6 +42,15 @@ Enquanto o modo fotos está ativo, o botão WhatsApp da lista envia a mensagem d
 
 > O Google proíbe oferecer qualquer benefício em troca de avaliações. Por isso o texto padrão convida a avaliar sem dizer que a avaliação é obrigatória, e o site não verifica se a pessoa avaliou. Todos os textos podem ser editados no painel.
 
+## Layout do convite
+
+Em **Configurações → Layout do convite** há dois layouts, que valem para o convite e para a página de fotos:
+
+- **Moderno:** fundo claro, cartão branco arredondado, o magenta da Plásticas+ em destaque.
+- **Elegante:** fundo grafite, cartão marfim com moldura dupla fina, título clássico em itálico e o magenta só nos detalhes.
+
+“Ver prévia” abre o convite no layout escolhido sem mudar nada para os convidados. A prévia só funciona para quem está logado no painel. Escolha um layout e clique em “Aplicar layout”.
+
 ## Novo evento: apagar tudo e recomeçar
 
 Em **Configurações → Novo evento**, o botão "Apagar tudo e recomeçar" remove todos os convidados, respostas, recados, atividades e fotos. Para confirmar, digite APAGAR e a sua senha. O usuário e a senha do painel continuam valendo.

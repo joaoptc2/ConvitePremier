@@ -33,6 +33,15 @@ if (is_post()) {
         redirect('settings.php');
     }
 
+    if ($op === 'theme') {
+        $theme = (string)($_POST['theme'] ?? '');
+        if (isset(themes()[$theme])) {
+            setting_set('theme', $theme);
+            flash('Layout “' . themes()[$theme]['label'] . '” aplicado ao convite e à página de fotos.');
+        }
+        redirect('settings.php');
+    }
+
     if ($op === 'reset') {
         if (!password_verify((string)($_POST['current'] ?? ''), (string)setting('admin_pass_hash', ''))) {
             flash('Senha incorreta. Nada foi apagado.', 'error');
@@ -78,10 +87,39 @@ if (is_post()) {
 }
 
 $v = static fn(string $k): string => (string)setting($k);
+$sampleGuest = db_row('SELECT * FROM guests ORDER BY id LIMIT 1');
+$previewBase = $sampleGuest ? guest_link($sampleGuest) : base_url();
+$previewUrl = static fn(string $t): string => $previewBase . (strpos($previewBase, '?') === false ? '?' : '&') . 'tema=' . rawurlencode($t);
+$activeTheme = (string)setting('theme') ?: 'moderno';
 $example = ['name' => 'Maria Silva', 'token' => 'ExEmPlo123', 'phone' => '', 'treatment' => 'f'];
 
 admin_header('Configurações', 'settings');
 ?>
+<section class="panel themes-panel">
+  <div class="panel-head">
+    <h1>Layout do convite</h1>
+    <p class="small muted">Vale para o convite e para a página de fotos. Use “Ver prévia” para comparar antes de aplicar; a prévia só aparece para você.</p>
+  </div>
+  <form method="post" class="theme-picker">
+    <?= csrf_field() ?>
+    <input type="hidden" name="op" value="theme">
+    <?php foreach (themes() as $key => $t): ?>
+      <label class="theme-option<?= $activeTheme === $key ? ' is-active' : '' ?>">
+        <input type="radio" name="theme" value="<?= e($key) ?>"<?= $activeTheme === $key ? ' checked' : '' ?>>
+        <img src="<?= e(asset('assets/img/tema-' . $key . '.jpg')) ?>" alt="Prévia do layout <?= e($t['label']) ?>" width="300" height="492" loading="lazy">
+        <span class="theme-info">
+          <strong><?= e($t['label']) ?><?= $activeTheme === $key ? ' <em>em uso</em>' : '' ?></strong>
+          <small><?= e($t['desc']) ?></small>
+          <a class="link small" href="<?= e($previewUrl($key)) ?>" target="_blank" rel="noopener">Ver prévia</a>
+        </span>
+      </label>
+    <?php endforeach; ?>
+    <div class="theme-actions">
+      <button class="btn btn-primary" type="submit">Aplicar layout</button>
+    </div>
+  </form>
+</section>
+
 <div class="layout">
   <section class="panel main-panel">
     <h1>Evento</h1>

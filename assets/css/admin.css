@@ -289,3 +289,23 @@ legend { padding: 0 6px; font-weight: 600; color: var(--navy); }
 .danger-zone p { margin: 0 0 8px; }
 .danger-zone .btn-danger { background: var(--no); border-color: var(--no); color: #fff; }
 .danger-zone .btn-danger:hover { background: #8c3426; }
+
+/* ---------- Escolha de layout ---------- */
+.themes-panel { margin-bottom: 4px; }
+.themes-panel .panel-head { align-items: baseline; }
+.themes-panel .panel-head p { margin: 0; max-width: 560px; }
+.theme-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 340px)); gap: 16px; align-items: start; }
+.theme-option {
+  position: relative; display: grid; grid-template-columns: 120px 1fr; gap: 14px; align-items: start;
+  padding: 12px; border: 2px solid var(--line); border-radius: 14px; background: #fff; cursor: pointer;
+  transition: border-color .15s, box-shadow .15s;
+}
+.theme-option:hover { border-color: var(--dome); }
+.theme-option.is-active, .theme-option:has(input:checked) { border-color: var(--pink); box-shadow: 0 0 0 3px rgba(241, 31, 120, .12); }
+.theme-option input { position: absolute; top: 14px; right: 14px; width: 18px; height: 18px; accent-color: var(--pink); }
+.theme-option img { width: 120px; height: auto; border-radius: 8px; border: 1px solid var(--line); display: block; }
+.theme-info { display: flex; flex-direction: column; gap: 6px; padding-right: 22px; }
+.theme-info strong { font: 500 20px "Bodoni Moda", serif; color: var(--text); }
+.theme-info em { display: inline-block; margin-left: 4px; padding: 1px 8px; border-radius: 99px; background: var(--pink); color: #fff; font: 600 11px "Quicksand", sans-serif; vertical-align: middle; }
+.theme-info small { color: var(--muted); line-height: 1.45; }
+.theme-actions { grid-column: 1 / -1; }

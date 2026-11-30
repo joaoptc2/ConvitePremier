@@ -5,6 +5,7 @@ declare(strict_types=1);
 function event_defaults(): array
 {
     return [
+        'theme' => 'moderno',
         'event_name' => 'Plásticas+ & Dome',
         'tagline' => 'Convidam para um encontro especial',
         // Dados do evento ficam em branco até serem preenchidos no painel;
